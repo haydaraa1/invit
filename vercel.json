@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/i/:slug", "destination": "/invitation.html" }
+  ],
+  "headers": [
+    { "source": "/(site-data.json|i-data/(.*))", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}
