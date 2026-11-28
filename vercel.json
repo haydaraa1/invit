@@ -3,6 +3,7 @@
     { "source": "/i/:slug", "destination": "/invitation.html" }
   ],
   "headers": [
-    { "source": "/(site-data.json|i-data/(.*))", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    { "source": "/site-data.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/i-data/:path*", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
   ]
 }
