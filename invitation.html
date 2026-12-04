@@ -21,8 +21,8 @@ iframe{display:block;width:100%;max-width:520px;height:100vh;height:100dvh;margi
   slug = slug.replace(/[^a-zA-Z0-9_-]/g, '');
   function fail() { document.getElementById('msg').style.display = 'block'; }
   if (!slug) return fail();
-  fetch('/i-data/' + slug + '.json', { cache: 'no-store' })
-    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+  function get(u) { return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
+  get('/api/invitation?c=' + slug).catch(function () { return get('/i-data/' + slug + '.json'); })
     .then(function (inv) {
       if (inv.active === false || !inv.template) return fail();
       if (inv.title) document.title = inv.title;

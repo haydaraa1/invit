@@ -48,7 +48,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
   const $=s=>document.querySelector(s);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let d;
-  try{d=await (await fetch('site-data.json',{cache:'no-store'})).json()}catch(e){$('#grid').innerHTML='<p class="empty">تعذّر تحميل site-data.json — شغّل الموقع عبر خادم (مثل Vercel أو python -m http.server).</p>';return}
+  try{d=await (async()=>{try{const r=await fetch('/api/site-data',{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}return await (await fetch('site-data.json',{cache:'no-store'})).json()})()}catch(e){$('#grid').innerHTML='<p class="empty">تعذّر تحميل site-data.json — شغّل الموقع عبر خادم (مثل Vercel أو python -m http.server).</p>';return}
   const s=d.site||{};
   const r=document.documentElement.style;
   if(s.primaryColor)r.setProperty('--gold',s.primaryColor);

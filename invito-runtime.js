@@ -29,8 +29,8 @@
     return fetch(u, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); });
   }
 
-  var jobs = [getJSON('/site-data.json').catch(function () { return null; })];
-  if (slug) jobs.push(getJSON('/i-data/' + slug + '.json').catch(function () { return null; }));
+  var jobs = [getJSON('/api/site-data').catch(function () { return getJSON('/site-data.json'); }).catch(function () { return null; })];
+  if (slug) jobs.push(getJSON('/api/invitation?c=' + slug).catch(function () { return getJSON('/i-data/' + slug + '.json'); }).catch(function () { return null; }));
   Promise.all(jobs).then(function (res) {
     var db = res[0], inv = res[1];
     if (db) {
